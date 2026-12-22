@@ -1,0 +1,19 @@
+{
+  "image": "sha256:45c392925f499a13d5f0f288563479b84df50a054935b573bb9549a3229b03b0",
+  "tag": "stock-revenue-observation:20261222t065705z",
+  "size_bytes": 45594271,
+  "architecture": "amd64",
+  "os": "linux",
+  "user": "1000:1000",
+  "entrypoint": [
+    "python",
+    "/app/revenue_observation.py"
+  ],
+  "cmd": [
+    "--help"
+  ],
+  "app_sha256": "e9e52e4f5945b455f20a63f3e825f1071d476d9c19a838a6998ade04689c76b3",
+  "parser_sha256": "f9c8efdae767a5e4eac080adfa60ed79874cc22149eb3f803c7ec6260499fa89",
+  "context_file_count": 3,
+  "third_party_packages_installed": false
+}

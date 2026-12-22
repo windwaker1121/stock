@@ -1,0 +1,8 @@
+# Allowlist: exclude everything, then re-include only the build inputs.
+*
+!Dockerfile
+!.dockerignore
+!requirements.lock
+!wheelhouse/
+wheelhouse/*
+!wheelhouse/*.whl

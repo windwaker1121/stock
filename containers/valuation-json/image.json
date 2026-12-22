@@ -1,0 +1,18 @@
+{
+  "image": "sha256:61c324197730fa40e4671818e203b9473e7dad4f750b8d86b5ae7a897a990faf",
+  "tag": "stock-valuation-json:20261222t071601z",
+  "size_bytes": 45590159,
+  "architecture": "amd64",
+  "os": "linux",
+  "user": "1000:1000",
+  "entrypoint": [
+    "python",
+    "/app/valuation_json.py"
+  ],
+  "cmd": [
+    "--help"
+  ],
+  "app_sha256": "8fc631a7697e64e67d8274f8fe7ddf5490af1ef7635e109e27714e8a16c0884a",
+  "context_file_count": 2,
+  "third_party_packages_installed": false
+}

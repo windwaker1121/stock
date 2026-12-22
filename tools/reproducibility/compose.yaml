@@ -1,0 +1,78 @@
+# One-shot numeric reproducibility probes on frozen, already-present images.
+# Run each service explicitly (see README):  docker compose run --rm baseline
+#
+# Images are referenced by immutable image ID. Overrides via BASELINE_IMAGE /
+# CANDIDATE_IMAGE MUST also be immutable IDs (sha256:...) or repo@sha256 digests,
+# never mutable tags. Same image name/tag != reproducible rebuild from source;
+# this only freezes existing images as a first step.
+#
+# Required env: PROBE_UID, PROBE_GID (non-root), PROBE_OUT_DIR (pre-created,
+# writable by PROBE_UID). Nothing else is mounted: no DB volumes, no source
+# code, no models, no ports; no crawler / trading / notification is started.
+
+x-probe: &probe
+  platform: linux/amd64
+  pull_policy: never
+  restart: "no"
+  read_only: true
+  network_mode: none
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges:true"]
+  user: "${PROBE_UID:?set PROBE_UID (non-root)}:${PROBE_GID:?set PROBE_GID}"
+  pids_limit: 64
+  mem_limit: 2g
+  memswap_limit: 2g
+  cpus: 1.0
+  cpuset: "0"
+  working_dir: /tmp
+  tmpfs:
+    - /tmp:rw,noexec,nosuid,nodev,size=64m
+  environment:
+    OMP_NUM_THREADS: "1"
+    MKL_NUM_THREADS: "1"
+    OPENBLAS_NUM_THREADS: "1"
+    NUMEXPR_NUM_THREADS: "1"
+    VECLIB_MAXIMUM_THREADS: "1"
+    PYTHONHASHSEED: "0"
+    PYTHONDONTWRITEBYTECODE: "1"
+    PYTHONNOUSERSITE: "1"
+    MPLCONFIGDIR: /tmp/matplotlib
+    CUDA_VISIBLE_DEVICES: ""
+    NVIDIA_VISIBLE_DEVICES: void
+  volumes:
+    - type: bind
+      source: .
+      target: /probe
+      read_only: true
+    - type: bind
+      source: ${PROBE_OUT_DIR:?set PROBE_OUT_DIR to a pre-created output directory}
+      target: /out
+      bind:
+        create_host_path: false
+  entrypoint: ["python", "-s", "-B", "/probe/probe.py"]
+
+services:
+  baseline:
+    <<: *probe
+    # legacy CPU image: Python 3.7.17 / numpy 1.19.5 / pandas 0.24.2 / xgboost 1.6.0
+    image: ${BASELINE_IMAGE:-sha256:664d9769e75d3f2d19ea8ee6fd5dbf6f7b8679441b9719f03635d25c93db53d9}
+    command: ["--output", "/out/baseline.json"]
+
+  candidate:
+    <<: *probe
+    # Complete existing candidate image; the smaller smoke image lacks pandas.
+    # CPU only here, even though the original image name contains gpu.
+    image: ${CANDIDATE_IMAGE:-sha256:c496f4ddfff039a553904d41974fb9cca84d7a881226ab357e735a5a34970c0b}
+    command: ["--output", "/out/candidate.json"]
+
+  reference:
+    <<: *probe
+    image: ${CANDIDATE_IMAGE:-sha256:c496f4ddfff039a553904d41974fb9cca84d7a881226ab357e735a5a34970c0b}
+    entrypoint: ["python", "-s", "-B", "/probe/reference_inference.py"]
+    command:
+      - --baseline
+      - /out/baseline.json
+      - --model
+      - /out/baseline.train1.model.json
+      - --output
+      - /out/reference.json

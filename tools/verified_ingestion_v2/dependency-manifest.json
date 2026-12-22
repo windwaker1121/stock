@@ -1,0 +1,32 @@
+{
+  "archive.py": {
+    "source": "tools/response_archive/archive.py",
+    "sha256": "ac63e269868c8ab50970f0cf29f9384cb4bf17616cd1c3507d6e9d390513ad48",
+    "copied_without_changes": true
+  },
+  "quotes.py": {
+    "source": "tools/quote_parser/quotes.py",
+    "sha256": "c95657ce0e334023296f393055367eac9cd03ab3a2a7f085400ba92fe390a29f",
+    "copied_without_changes": true
+  },
+  "ingestion.py": {
+    "source": "tools/db_ingestion/ingestion.py",
+    "sha256": "150049c81af18d760817ecff864d59a70fcabfd424d703d2118906a3dea4fedf",
+    "copied_without_changes": true
+  },
+  "receipts.py": {
+    "source": "tools/quote_receipts/receipts.py",
+    "sha256": "fe785398d794e288cf6458378b7b99c778ea1927c8f1c52a308e8bdaa0f8e5b8",
+    "copied_without_changes": true
+  },
+  "offline_ingest.py": {
+    "source": "tools/offline_ingestion/offline_ingest.py",
+    "sha256": "b6d6763c262c60b9641d8db7b7790cee3216de879a6f6fa4ec148d286f01f6f6",
+    "copied_without_changes": true
+  },
+  "quote_bundle.py": {
+    "source": "tools/source_bundle/quote_bundle.py",
+    "sha256": "ae562cedae91f23b075fe4c866abf4f8eb8fdbb139b6b7929f92f03cdb28dc9d",
+    "copied_without_changes": true
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "schema": "clean-runtime-profile/1",
+  "image": "sha256:5b6afb7de3c3270d6bec09fd6b619224ade665e13dd007503abebc68c9fe2124",
+  "platform": "linux/amd64",
+  "base_image": "python:3.11.16-slim-trixie@sha256:e41613d42d4891e4930f79523f93f81bbc7632584ec65e36ab055f41a800b41e",
+  "requirements_sha256": "f2170106c04f1a69cbab2b0b8c04eb10c0c107bb1d1a375124e6f9447be2ca18",
+  "wheel_manifest_sha256": "a4c1fc3d045aa0592b534d51bfef39be2ec7f85a3e3118da93e8166867fd48c2",
+  "input_manifest_sha256": "1b8d459404dd0accb3ba7ed1719824118722ad9eb25adfb3f024d77c9f8db6aa",
+  "launcher_sha256": "2b6436cec130b5b838308f3cf7c0470c3eb58ab199663e6c4188b7c533a6a66b"
+}

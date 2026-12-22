@@ -1,0 +1,18 @@
+{
+  "image": "sha256:f5e96e671bb5cdf50233fb868b7feae43d12b3e25a16e22cf6a6569af1164a3d",
+  "tag": "stock-revenue-json:20261222t063625z",
+  "size_bytes": 45589482,
+  "architecture": "amd64",
+  "os": "linux",
+  "user": "1000:1000",
+  "entrypoint": [
+    "python",
+    "/app/revenue_json.py"
+  ],
+  "cmd": [
+    "--help"
+  ],
+  "app_sha256": "f9c8efdae767a5e4eac080adfa60ed79874cc22149eb3f803c7ec6260499fa89",
+  "context_file_count": 2,
+  "third_party_packages_installed": false
+}

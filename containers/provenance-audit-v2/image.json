@@ -1,0 +1,26 @@
+{
+  "image": "sha256:51cba46acd044663da79208e82602453641d838aac0ea7f364c01e79a733b640",
+  "tag": "stock-provenance-audit-v2:20261222t055551z",
+  "size_bytes": 58452262,
+  "architecture": "amd64",
+  "os": "linux",
+  "user": "1000:1000",
+  "entrypoint": [
+    "python",
+    "/app/provenance_audit_v2.py"
+  ],
+  "cmd": [
+    "--help"
+  ],
+  "app_sha256": "26208bbe3a3990d20d895d9f00130f4b8283e45bcb8d68a72825f75dcfc4848a",
+  "wire_codec_sha256": "0c7bb0ae13f2385aa036cb2c34d12a67a8b9a587d740f74b3b4b1c35c97522a5",
+  "bundle_sha256": "ae562cedae91f23b075fe4c866abf4f8eb8fdbb139b6b7929f92f03cdb28dc9d",
+  "entry_sha256": "b6d6763c262c60b9641d8db7b7790cee3216de879a6f6fa4ec148d286f01f6f6",
+  "dependencies_sha256": {
+    "quotes.py": "c95657ce0e334023296f393055367eac9cd03ab3a2a7f085400ba92fe390a29f",
+    "archive.py": "ac63e269868c8ab50970f0cf29f9384cb4bf17616cd1c3507d6e9d390513ad48",
+    "ingestion.py": "150049c81af18d760817ecff864d59a70fcabfd424d703d2118906a3dea4fedf",
+    "receipts.py": "fe785398d794e288cf6458378b7b99c778ea1927c8f1c52a308e8bdaa0f8e5b8"
+  },
+  "context_file_count": 11
+}

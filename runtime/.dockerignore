@@ -1,0 +1,12 @@
+.git
+**/.env
+**/.env.*
+!**/.env.example
+!**/.env.*.example
+**/secrets
+**/*.p12
+**/*.pfx
+**/*.key
+**/credentials.json
+**/config.ini
+**/__pycache__

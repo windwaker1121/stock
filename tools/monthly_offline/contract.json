@@ -1,0 +1,23 @@
+{
+  "schema": "monthly-offline-contract/1",
+  "pipeline": "frozen_feature_cache_to_monthly_selection",
+  "temporal_mode": "legacy_replay",
+  "preprocessing_id": "v3-exp-ratio-f64-gate89-model49-v1",
+  "matrix_dtype": "<f8",
+  "nan_policy": "allow",
+  "model_rounds": 166,
+  "iteration_range": [
+    0,
+    166
+  ],
+  "selection_rule": "score_gte_second_highest_include_all_ties",
+  "rank_rule": "score_desc_stock_id_asc",
+  "runtime": {
+    "python": "3.11.16",
+    "numpy": "1.26.4",
+    "pandas": "2.2.3",
+    "pyarrow": "17.0.0",
+    "xgboost": "2.1.4",
+    "sklearn": "1.5.2"
+  }
+}

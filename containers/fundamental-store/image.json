@@ -1,0 +1,23 @@
+{
+  "image": "sha256:94a8bfb4cc3a8cc63ac28cbc9abbfe0c83595cdfa215405fbee7757fecc24eea",
+  "tag": "stock-fundamental-store:20261222t072659z",
+  "size_bytes": 58419481,
+  "architecture": "amd64",
+  "os": "linux",
+  "user": "1000:1000",
+  "entrypoint": [
+    "python",
+    "-I",
+    "-B",
+    "/app/fundamental_store.py"
+  ],
+  "cmd": [
+    "--help"
+  ],
+  "app_sha256": "871e783d5fc76073214e453ee6c1917dcccbc2876ade02a6499654d0ae0548e9",
+  "parser_sha256": {
+    "revenue_json.py": "f9c8efdae767a5e4eac080adfa60ed79874cc22149eb3f803c7ec6260499fa89",
+    "valuation_json.py": "8fc631a7697e64e67d8274f8fe7ddf5490af1ef7635e109e27714e8a16c0884a"
+  },
+  "context_file_count": 6
+}

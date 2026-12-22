@@ -1,0 +1,19 @@
+{
+  "image": "sha256:29293e11eb0ce8f23ddb2186b808534146ef6c64aac968f39283e5d948b77726",
+  "tag": "stock-temporal-split:20261222t075551z",
+  "size_bytes": 45590528,
+  "architecture": "amd64",
+  "os": "linux",
+  "user": "1000:1000",
+  "entrypoint": [
+    "python",
+    "-I",
+    "-B",
+    "/app/split_audit.py"
+  ],
+  "cmd": [
+    "--help"
+  ],
+  "app_sha256": "119aafe1cac989a570a38571539c20f79f5abf3546e0e007d0daa68e2d9e5eb7",
+  "context_file_count": 2
+}
